@@ -10,9 +10,9 @@ All of this means that sites must determine what a user is intending using keybo
 
 Instead, we should allow sites to respond to user intensions via a new Event. For the sake of discussion, this event is called CommandEvent. 
 
-    'interface CommandEvent : Event {
+    interface CommandEvent : Event {
         readonly attribute DOMString type;
-    }'
+    }
 
 By default, a browser will fire a CommandEvent for well-known keyboard shortcuts. For instance, control-a on an English Windows browser, select-all in a context menu, or a select-all gesture would each result in a CommandEvent of type select-all. If a site would like to override Select-All behavior, it would listen for this event, perform it's own behavior, and preventDefault(). If default action is not prevented, normal browser behavior would continue.
 
@@ -20,7 +20,7 @@ Further, if a site would like to have a different behavior for control-a, the au
 
 #### Relationship to execCommand
 
-document.execCommand is used today to invoke a well-known set of browser commands like select-all, bold, etc. To accommodate the near-infinite variability of web sites, this proposal also extends 'execCommand(<command>)' to fire a CommandEvent of type '<command>'. If it is handled and preventDefault() is called, the browser would take no action. If the default is not prevented, the browser would perform the associated action, if one exists.
+document.execCommand is used today to invoke a well-known set of browser commands like select-all, bold, etc. To accommodate the near-infinite variability of web sites, this proposal also extends execCommand(command) to fire a CommandEvent of type command. If it is handled and preventDefault() is called, the browser would take no action. If the default is not prevented, the browser would perform the associated action, if one exists.
 
 Note: some believe that execCommand is not a good interface, partially because the second argument is almost never used. If some other function were used here, that would be fine too.
 
