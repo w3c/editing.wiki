@@ -11,7 +11,7 @@ All of this means that sites must determine what a user is intending using keybo
 Instead, we should allow sites to respond to user intensions via a new Event. For the sake of discussion, this event is called CommandEvent. 
 
     interface CommandEvent : Event {
-        readonly attribute DOMString type;
+        readonly attribute DOMString commandType;
     }
 
 By default, a browser will fire a CommandEvent for well-known keyboard shortcuts. For instance, control-a on an English Windows browser, select-all in a context menu, or a select-all gesture would each result in a CommandEvent of type select-all. If a site would like to override Select-All behavior, it would listen for this event, perform it's own behavior, and preventDefault(). If default action is not prevented, normal browser behavior would continue.
