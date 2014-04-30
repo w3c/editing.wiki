@@ -7,7 +7,7 @@ Proposal:
 To make this simpler for sites, frameworks, and browsers, it makes sense to enable a new, simpler version of contentEditable that provides basic functionality only. For the sake of discussion, call it contentEditable='minimal'. The functionality provided by the browser under contentEditable='minimal' would be as follows:
 * Caret drawing
 * Events such as Keyboard , Clipboard, Drag and Drop
-* Typing of characters, including [Input Method Editor](http://www.w3.org/TR/2013/WD-ime-api-20131217/) input
-* Caret movement using keyboard
+* Some keyboard input handling- caret movement, typing of characters including [Input Method Editor](http://www.w3.org/TR/2013/WD-ime-api-20131217/) input
 * Selection drawing and manipulation according to the new Selection API spec
+
 Frameworks and sites would then enable any formatting they desire using script.
