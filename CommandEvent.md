@@ -24,6 +24,9 @@ document.execCommand is used today to invoke a well-known set of browser command
 
 Note: some believe that execCommand is not a good interface, partially because the second argument is almost never used. If some other function were used here, that would be fine too.
 
+
+Check out this [[CommandEvent sample]] for a possible use of this functionality.
+
 ### Summary
 
 The end result of this proposal is that sites can respond to all possible ways to detect a user's input. If a new style of input becomes available (perhaps Speech), any site that uses CommmandEvent would just work with any CommandEvent that the browser sends for the new input type (perhaps speaking "select all text" fires a CommandEvent with type select-all). Any localized keyboard shortcuts would send the appropriate CommandEvent, so site authors wouldn't need to worry about that aspect of localization. And sites have the ability to trigger a CommandEvent for their own unique functionality, enabling a single solution to responding to any user intention.
