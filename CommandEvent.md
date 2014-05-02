@@ -14,7 +14,7 @@ Instead, we should allow sites to respond to user intensions via a new Event. Fo
         readonly attribute DOMString commandType;
     }
 
-By default, a browser will fire a CommandEvent for well-known keyboard shortcuts. For instance, control-a on an English Windows browser, select-all in a context menu, or a select-all gesture would each result in a CommandEvent of type select-all. If a site would like to override Select-All behavior, it would listen for this event, perform it's own behavior, and preventDefault(). If default action is not prevented, normal browser behavior would continue.
+By default, a browser will fire a CommandEvent for well-known keyboard shortcuts. For instance, control-a on an English Windows browser, select-all in a context menu, or a select-all gesture would each result in a CommandEvent of type select-all. If a site would like to override Select-All behavior, it would listen for this event, perform its own behavior, and preventDefault(). If default action is not prevented, normal browser behavior would continue.
 
 Further, if a site would like to have a different behavior for control-a, the author can create a simple handler for this keyboard event that fires a different command (explained below in the Relationship to execCommand section) and preventDefault(). A browser context menu item called 'select-all' would not be affected, and would continue to fire the CommandEvent of type select-all.
 
