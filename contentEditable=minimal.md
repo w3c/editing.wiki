@@ -10,4 +10,4 @@ To make this simpler for sites, frameworks, and browsers, it makes sense to enab
 * Some keyboard input handling- caret movement, typing of characters including [Input Method Editor](http://www.w3.org/TR/2013/WD-ime-api-20131217/) input
 * Selection drawing and manipulation according to the new [Selection API](http://rniwa.github.io/selection-api.html) spec
 
-Frameworks and sites would then enable any formatting they desire using script. To make this easier to accomplish and localize, a further proposal is to use a new [[CommandEvent]] to help inform what a user's intention is.
+Frameworks and sites would then enable any formatting they desire using script.
