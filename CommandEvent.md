@@ -18,6 +18,10 @@ By default, a browser will fire a CommandEvent for well-known keyboard shortcuts
 
 Further, if a site would like to have a different behavior for control-a, the author can create a simple handler for this keyboard event that fires a different command (explained below in the Relationship to execCommand section) and preventDefault(). A browser context menu item called 'select-all' would not be affected, and would continue to fire the CommandEvent of type select-all.
 
+The following table shows where each user action can be invoked with script, and what event can be intercepted to prevent the default behavior of that's intentions effect and create custom behavior. The specs column shows where each event is defined. Note that focusin is not currently cancellable, so focus cannot be overwritten.
+
+![](http://benjamp.azurewebsites.net/Commands_Table.png)
+
 #### Relationship to execCommand
 
 document.execCommand is used today to invoke a well-known set of browser commands like select-all, bold, etc. To accommodate the near-infinite variability of web sites, this proposal also extends execCommand(command) to fire a CommandEvent of type command. If it is handled and preventDefault() is called, the browser would take no action. If the default is not prevented, the browser would perform the associated action, if one exists.
