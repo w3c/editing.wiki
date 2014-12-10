@@ -1,1 +1,0 @@
-A more complete version of this data is now available in the [Commands Explainer](http://benjamp.github.io/commands-explainer.htm).
